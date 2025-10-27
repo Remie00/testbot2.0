@@ -1,0 +1,250 @@
+import asyncio
+from typing import Optional
+
+from aiogram import types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import StatesGroup, State
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+
+from .config import CHANNEL_ID, ADMIN_PASSWORD
+from .admins import ADMINS, save_admins
+from .db import conn
+from .drafts import drafts, current_index
+from .keyboards import get_user_menu, get_admin_menu
+from .channel import build_channel_post_link
+from .bot_context import bot, dp
+
+
+async def show_main_menu(message: types.Message):
+    if message.from_user.id in ADMINS:
+        await message.answer("Главное меню (админ):", reply_markup=get_admin_menu())
+    else:
+        await message.answer("Главное меню:", reply_markup=get_user_menu())
+
+
+class IdeaForm(StatesGroup):
+    waiting_for_type = State()
+    waiting_for_text = State()
+    waiting_for_media = State()
+
+
+class AdminAuth(StatesGroup):
+    waiting_for_password = State()
+
+
+class EditDraft(StatesGroup):
+    waiting_input = State()
+
+
+@dp.message(Command("start"))  # type: ignore[misc]
+async def start(message: types.Message):
+    await message.answer(
+        "Привет! Это IdeaHub бот. Выберите действие ниже.",
+        reply_markup=get_user_menu() if message.from_user.id not in ADMINS else get_admin_menu(),
+    )
+
+
+@dp.message(Command("admin"))  # type: ignore[misc]
+async def admin_login(message: types.Message, state: FSMContext):
+    if message.from_user.id in ADMINS:
+        return await message.answer("Вы уже в админ‑панели.", reply_markup=get_admin_menu())
+    await message.answer("Введите пароль для входа в админ‑панель:")
+    await state.set_state(AdminAuth.waiting_for_password)
+
+
+@dp.message(F.text == "🔐 Войти в админ-панель")  # type: ignore[misc]
+async def admin_login_button(message: types.Message, state: FSMContext):
+    await admin_login(message, state)
+
+
+@dp.message(F.text == "🚪 Выйти из админ-панели")  # type: ignore[misc]
+@dp.message(Command("logout"))  # type: ignore[misc]
+async def admin_logout(message: types.Message, state: FSMContext):
+    ADMINS.discard(message.from_user.id)
+    save_admins()
+    await state.clear()
+    await message.answer("Вы вышли из админ‑панели.", reply_markup=get_user_menu())
+
+
+@dp.message(AdminAuth.waiting_for_password)  # type: ignore[misc]
+async def check_admin_password(message: types.Message, state: FSMContext):
+    if message.text and message.text.strip() == ADMIN_PASSWORD:
+        ADMINS.add(message.from_user.id)
+        save_admins()
+        await message.answer("Ок: вход выполнен, админ‑меню доступно.", reply_markup=get_admin_menu())
+    else:
+        await message.answer("Нет, пароль неверный.", reply_markup=get_user_menu())
+    await state.clear()
+
+
+@dp.message(F.text == "📝 Новая идея / заказ")  # type: ignore[misc]
+@dp.message(Command("new"))  # type: ignore[misc]
+async def new_entry(message: types.Message, state: FSMContext):
+    kb = types.ReplyKeyboardMarkup(
+        keyboard=[[types.KeyboardButton(text="Идея")], [types.KeyboardButton(text="Заказ")]],
+        resize_keyboard=True,
+        one_time_keyboard=True,
+    )
+    await message.answer("Выберите тип:", reply_markup=kb)
+    await state.set_state(IdeaForm.waiting_for_type)
+
+
+@dp.message(IdeaForm.waiting_for_type)  # type: ignore[misc]
+async def process_type(message: types.Message, state: FSMContext):
+    if message.text not in ("Идея", "Заказ"):
+        return await message.answer("Пожалуйста, выберите: Идея или Заказ.")
+    await state.update_data(type=message.text)
+    await state.set_state(IdeaForm.waiting_for_text)
+    await message.answer("Опишите идею/заказ одним сообщением:", reply_markup=types.ReplyKeyboardRemove())
+
+
+@dp.message(IdeaForm.waiting_for_text)  # type: ignore[misc]
+async def process_text(message: types.Message, state: FSMContext):
+    await state.update_data(text=message.text)
+    await state.set_state(IdeaForm.waiting_for_media)
+    await message.answer("Прикрепите фото/видео (или пропустите) и просто отправьте сообщение.")
+
+
+@dp.message(IdeaForm.waiting_for_media)  # type: ignore[misc]
+async def process_media(message: types.Message, state: FSMContext):
+    data = await state.get_data()
+    idea_type = data.get("type", "Идея")
+    text = data.get("text", "")
+    username = message.from_user.username or message.from_user.full_name
+    caption = f"📌 *{idea_type} от @{username}*\n\n{text}"
+    is_order = 1 if idea_type == "Заказ" else 0
+
+    media = None
+    if message.photo:
+        media = ("photo", message.photo[-1].file_id)
+    elif message.video:
+        media = ("video", message.video.file_id)
+
+    drafts.append({
+        "author_id": message.from_user.id,
+        "caption": caption,
+        "media": media,
+        "is_order": is_order,
+    })
+
+    await state.clear()
+    await message.answer("Ок: черновик сохранён. Он ждёт модерации.")
+    await show_main_menu(message)
+
+
+@dp.message(F.text.in_(["🗂 Просмотр черновиков", "📂 Модерация"]))  # type: ignore[misc]
+async def admin_panel(message: types.Message):
+    if message.from_user.id not in ADMINS:
+        return await message.answer("Нет прав.", reply_markup=get_user_menu())
+    if not drafts:
+        return await message.answer("Черновиков пока нет.")
+    current_index[message.from_user.id] = 0
+    await show_draft(message, uid=message.from_user.id)
+
+
+async def show_draft(message: types.Message, uid: Optional[int] = None):
+    if uid is None:
+        uid = message.from_user.id
+    idx = current_index.get(uid, 0)
+    if not drafts or idx < 0 or idx >= len(drafts):
+        return await message.answer("Черновик не найден.")
+
+    draft = drafts[idx]
+    nav_kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="⬅️", callback_data="prev"), InlineKeyboardButton(text="➡️", callback_data="next")],
+        [InlineKeyboardButton(text="✏️ Редактировать", callback_data="edit")],
+        [InlineKeyboardButton(text="✅ Опубликовать", callback_data="publish")],
+        [InlineKeyboardButton(text="🚫 Выход", callback_data="exit")],
+    ])
+
+    if draft.get("media"):
+        mtype, fid = draft["media"]
+        if mtype == "photo":
+            await bot.send_photo(message.chat.id, photo=fid, caption=draft["caption"], reply_markup=nav_kb)  # type: ignore[arg-type]
+        else:
+            await bot.send_video(message.chat.id, video=fid, caption=draft["caption"], reply_markup=nav_kb)  # type: ignore[arg-type]
+    else:
+        await message.answer(draft["caption"], reply_markup=nav_kb)
+
+
+@dp.callback_query(F.data.in_(["next", "prev"]))  # type: ignore[misc]
+async def carousel_nav(callback: types.CallbackQuery):
+    uid = callback.from_user.id
+    if uid not in ADMINS or not drafts:
+        return await callback.answer("Нет прав/данных.")
+    idx = current_index.get(uid, 0)
+    if callback.data == "next":
+        idx = (idx + 1) % len(drafts)
+    else:
+        idx = (idx - 1) % len(drafts)
+    current_index[uid] = idx
+    try:
+        await callback.message.delete()
+    except Exception:
+        pass
+    await show_draft(callback.message, uid=uid)
+    await callback.answer()
+
+
+@dp.callback_query(F.data == "exit")  # type: ignore[misc]
+async def exit_panel(callback: types.CallbackQuery):
+    try:
+        await callback.message.delete()
+    except Exception:
+        pass
+    await callback.answer("Выход.")
+
+
+@dp.callback_query(F.data == "edit")  # type: ignore[misc]
+async def edit_draft_start(callback: types.CallbackQuery, state: FSMContext):
+    uid = callback.from_user.id
+    if uid not in ADMINS or not drafts:
+        return await callback.answer("Нет прав/данных.")
+    idx = current_index.get(uid, 0)
+    if idx < 0 or idx >= len(drafts):
+        return await callback.answer("Черновик не найден.")
+    await state.set_state(EditDraft.waiting_input)
+    await callback.message.answer(
+        "Отправьте новый текст или медиа для замены содержимого черновика.\n"
+        "Чтобы изменить только текст, просто пришлите его одним сообщением.\n"
+        "Команда /cancel — отмена изменения."
+    )
+    await callback.answer()
+
+
+@dp.message(EditDraft.waiting_input)  # type: ignore[misc]
+async def apply_edit(message: types.Message, state: FSMContext):
+    uid = message.from_user.id
+    if uid not in ADMINS or not drafts:
+        await state.clear()
+        return await message.answer("Редактирование отменено.")
+    idx = current_index.get(uid, 0)
+    if idx < 0 or idx >= len(drafts):
+        await state.clear()
+        return await message.answer("Черновик не найден.")
+
+    draft = drafts[idx]
+    if message.photo:
+        draft["media"] = ("photo", message.photo[-1].file_id)
+    elif message.video:
+        draft["media"] = ("video", message.video.file_id)
+    elif message.text:
+        cap = draft.get("caption") or ""
+        if "\n\n" in cap:
+            header = cap.split("\n\n", 1)[0]
+            draft["caption"] = f"{header}\n\n{message.text}"
+        else:
+            draft["caption"] = message.text
+
+    drafts[idx] = draft
+    await state.clear()
+    await message.answer("Готово. Обновили черновик.")
+    await show_draft(message, uid=uid)
+
+
+@dp.message(Command("cancel"))  # type: ignore[misc]
+async def cancel_edit(message: types.Message, state: FSMContext):
+    cur_state = await state.get_state()
+    if cur_state == EditDraft.waiting_input.state:
+        uid = message.from_user.id

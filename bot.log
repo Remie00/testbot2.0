@@ -1,0 +1,474 @@
+2025-10-27 03:57:47,837 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 03:57:47,838 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 03:57:48,152 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 03:58:01,795 | INFO | aiogram.event: Update id=597483544 is handled. Duration 342 ms by bot id=7388826423
+2025-10-27 03:58:07,784 | INFO | aiogram.event: Update id=597483545 is handled. Duration 123 ms by bot id=7388826423
+2025-10-27 03:58:10,037 | INFO | aiogram.event: Update id=597483546 is handled. Duration 121 ms by bot id=7388826423
+2025-10-27 03:58:12,310 | INFO | aiogram.event: Update id=597483547 is handled. Duration 124 ms by bot id=7388826423
+2025-10-27 03:58:13,806 | INFO | aiogram.event: Update id=597483548 is handled. Duration 245 ms by bot id=7388826423
+2025-10-27 03:58:16,604 | INFO | aiogram.event: Update id=597483549 is handled. Duration 164 ms by bot id=7388826423
+2025-10-27 03:58:17,771 | INFO | aiogram.event: Update id=597483550 is not handled. Duration 2 ms by bot id=7388826423
+2025-10-27 03:58:32,707 | INFO | aiogram.event: Update id=597483551 is not handled. Duration 1 ms by bot id=7388826423
+2025-10-27 03:58:36,948 | INFO | aiogram.event: Update id=597483552 is handled. Duration 311 ms by bot id=7388826423
+2025-10-27 03:58:39,392 | INFO | aiogram.event: Update id=597483553 is handled. Duration 192 ms by bot id=7388826423
+2025-10-27 03:58:42,479 | INFO | aiogram.event: Update id=597483554 is handled. Duration 120 ms by bot id=7388826423
+2025-10-27 03:58:44,056 | INFO | aiogram.event: Update id=597483555 is handled. Duration 246 ms by bot id=7388826423
+2025-10-27 03:58:46,353 | INFO | aiogram.event: Update id=597483556 is handled. Duration 112 ms by bot id=7388826423
+2025-10-27 03:58:47,639 | INFO | aiogram.event: Update id=597483557 is not handled. Duration 2 ms by bot id=7388826423
+2025-10-27 03:58:49,673 | INFO | aiogram.event: Update id=597483558 is not handled. Duration 1 ms by bot id=7388826423
+2025-10-27 03:58:51,465 | INFO | aiogram.event: Update id=597483559 is handled. Duration 240 ms by bot id=7388826423
+2025-10-27 03:58:53,155 | INFO | aiogram.event: Update id=597483560 is handled. Duration 162 ms by bot id=7388826423
+2025-10-27 03:58:55,653 | INFO | aiogram.event: Update id=597483561 is handled. Duration 116 ms by bot id=7388826423
+2025-10-27 03:58:57,030 | INFO | aiogram.event: Update id=597483562 is not handled. Duration 2 ms by bot id=7388826423
+2025-10-27 03:59:55,369 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 03:59:55,369 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 03:59:55,677 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 04:00:03,825 | INFO | aiogram.event: Update id=597483563 is handled. Duration 311 ms by bot id=7388826423
+2025-10-27 04:00:08,254 | INFO | aiogram.event: Update id=597483564 is handled. Duration 114 ms by bot id=7388826423
+2025-10-27 04:00:09,396 | INFO | aiogram.event: Update id=597483565 is handled. Duration 111 ms by bot id=7388826423
+2025-10-27 04:00:11,482 | INFO | aiogram.event: Update id=597483566 is handled. Duration 107 ms by bot id=7388826423
+2025-10-27 04:00:12,659 | INFO | aiogram.event: Update id=597483567 is handled. Duration 236 ms by bot id=7388826423
+2025-10-27 04:00:14,891 | INFO | aiogram.event: Update id=597483568 is handled. Duration 114 ms by bot id=7388826423
+2025-10-27 04:00:16,097 | INFO | aiogram.event: Update id=597483569 is not handled. Duration 1 ms by bot id=7388826423
+2025-10-27 04:00:49,009 | INFO | aiogram.event: Update id=597483570 is handled. Duration 290 ms by bot id=7388826423
+2025-10-27 04:00:51,248 | INFO | aiogram.event: Update id=597483571 is handled. Duration 119 ms by bot id=7388826423
+2025-10-27 04:00:59,822 | INFO | aiogram.event: Update id=597483572 is handled. Duration 127 ms by bot id=7388826423
+2025-10-27 04:01:01,125 | INFO | aiogram.event: Update id=597483573 is handled. Duration 107 ms by bot id=7388826423
+2025-10-27 04:01:02,876 | INFO | aiogram.event: Update id=597483574 is not handled. Duration 2 ms by bot id=7388826423
+2025-10-27 04:06:33,528 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 04:06:33,528 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 04:06:33,830 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 04:06:40,782 | INFO | aiogram.event: Update id=597483575 is handled. Duration 309 ms by bot id=7388826423
+2025-10-27 04:06:56,360 | INFO | aiogram.event: Update id=597483576 is handled. Duration 308 ms by bot id=7388826423
+2025-10-27 04:06:57,552 | INFO | aiogram.event: Update id=597483577 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 04:06:59,873 | INFO | aiogram.event: Update id=597483578 is handled. Duration 153 ms by bot id=7388826423
+2025-10-27 04:07:01,180 | INFO | aiogram.event: Update id=597483579 is handled. Duration 345 ms by bot id=7388826423
+2025-10-27 04:07:03,693 | INFO | aiogram.event: Update id=597483580 is handled. Duration 145 ms by bot id=7388826423
+2025-10-27 04:07:05,548 | INFO | aiogram.event: Update id=597483581 is not handled. Duration 1 ms by bot id=7388826423
+2025-10-27 12:10:16,909 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 12:10:16,909 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 12:10:17,193 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 13:42:23,268 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 13:42:23,268 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 13:42:26,581 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 13:42:42,991 | INFO | aiogram.event: Update id=597483582 is handled. Duration 369 ms by bot id=7388826423
+2025-10-27 13:42:54,683 | INFO | aiogram.event: Update id=597483583 is handled. Duration 815 ms by bot id=7388826423
+2025-10-27 13:42:57,675 | INFO | aiogram.event: Update id=597483584 is handled. Duration 354 ms by bot id=7388826423
+2025-10-27 13:43:03,562 | INFO | aiogram.event: Update id=597483585 is handled. Duration 158 ms by bot id=7388826423
+2025-10-27 13:43:05,530 | INFO | aiogram.event: Update id=597483586 is handled. Duration 277 ms by bot id=7388826423
+2025-10-27 13:43:14,702 | INFO | aiogram.event: Update id=597483587 is handled. Duration 224 ms by bot id=7388826423
+2025-10-27 13:50:58,031 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 13:50:58,032 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 13:50:58,339 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 13:52:29,800 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 13:52:29,801 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 13:52:30,098 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 13:52:34,326 | INFO | aiogram.event: Update id=597483588 is handled. Duration 342 ms by bot id=7388826423
+2025-10-27 13:52:40,079 | INFO | aiogram.event: Update id=597483589 is handled. Duration 125 ms by bot id=7388826423
+2025-10-27 13:52:42,496 | INFO | aiogram.event: Update id=597483590 is handled. Duration 140 ms by bot id=7388826423
+2025-10-27 13:52:47,403 | INFO | aiogram.event: Update id=597483591 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 13:52:51,068 | INFO | aiogram.event: Update id=597483592 is handled. Duration 137 ms by bot id=7388826423
+2025-10-27 13:52:53,234 | INFO | aiogram.event: Update id=597483593 is handled. Duration 173 ms by bot id=7388826423
+2025-10-27 13:53:00,782 | INFO | aiogram.event: Update id=597483594 is handled. Duration 128 ms by bot id=7388826423
+2025-10-27 13:53:03,029 | INFO | aiogram.event: Update id=597483595 is handled. Duration 297 ms by bot id=7388826423
+2025-10-27 13:53:07,706 | INFO | aiogram.event: Update id=597483596 is handled. Duration 177 ms by bot id=7388826423
+2025-10-27 13:53:09,070 | INFO | aiogram.event: Update id=597483597 is handled. Duration 194 ms by bot id=7388826423
+2025-10-27 13:53:14,078 | INFO | aiogram.event: Update id=597483598 is handled. Duration 397 ms by bot id=7388826423
+2025-10-27 13:53:15,993 | INFO | aiogram.event: Update id=597483599 is handled. Duration 373 ms by bot id=7388826423
+2025-10-27 13:53:17,669 | INFO | aiogram.event: Update id=597483600 is handled. Duration 336 ms by bot id=7388826423
+2025-10-27 13:53:21,571 | INFO | aiogram.event: Update id=597483601 is handled. Duration 275 ms by bot id=7388826423
+2025-10-27 13:53:30,623 | INFO | aiogram.event: Update id=597483602 is handled. Duration 432 ms by bot id=7388826423
+2025-10-27 13:53:34,555 | INFO | aiogram.event: Update id=597483603 is handled. Duration 1401 ms by bot id=7388826423
+2025-10-27 13:53:37,699 | INFO | aiogram.event: Update id=597483604 is handled. Duration 385 ms by bot id=7388826423
+2025-10-27 13:53:43,097 | INFO | aiogram.event: Update id=597483605 is handled. Duration 369 ms by bot id=7388826423
+2025-10-27 13:53:46,796 | INFO | aiogram.event: Update id=597483606 is handled. Duration 268 ms by bot id=7388826423
+2025-10-27 13:53:53,370 | INFO | aiogram.event: Update id=597483607 is handled. Duration 150 ms by bot id=7388826423
+2025-10-27 14:21:01,507 | ERROR | aiogram.dispatcher: Failed to fetch updates - TelegramNetworkError: HTTP Client says - Request timeout error
+2025-10-27 14:21:01,508 | WARNING | aiogram.dispatcher: Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 7388826423)
+2025-10-27 14:21:20,086 | INFO | aiogram.dispatcher: Connection established (tryings = 1, bot id = 7388826423)
+2025-10-27 14:29:58,643 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:29:58,643 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:29:59,948 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:30:21,789 | INFO | aiogram.event: Update id=597483608 is handled. Duration 3381 ms by bot id=7388826423
+2025-10-27 14:30:27,682 | INFO | aiogram.event: Update id=597483609 is handled. Duration 127 ms by bot id=7388826423
+2025-10-27 14:30:30,034 | INFO | aiogram.event: Update id=597483610 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 14:30:32,867 | INFO | aiogram.event: Update id=597483611 is handled. Duration 123 ms by bot id=7388826423
+2025-10-27 14:30:34,728 | INFO | aiogram.event: Update id=597483612 is handled. Duration 251 ms by bot id=7388826423
+2025-10-27 14:30:40,593 | INFO | aiogram.event: Update id=597483613 is handled. Duration 130 ms by bot id=7388826423
+2025-10-27 14:30:41,432 | INFO | aiogram.event: Update id=597483614 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 14:30:44,984 | INFO | aiogram.event: Update id=597483615 is handled. Duration 497 ms by bot id=7388826423
+2025-10-27 14:30:46,546 | INFO | aiogram.event: Update id=597483616 is handled. Duration 401 ms by bot id=7388826423
+2025-10-27 14:30:48,218 | INFO | aiogram.event: Update id=597483617 is handled. Duration 540 ms by bot id=7388826423
+2025-10-27 14:30:51,885 | INFO | aiogram.event: Update id=597483618 is handled. Duration 1023 ms by bot id=7388826423
+2025-10-27 14:30:57,651 | INFO | aiogram.event: Update id=597483619 is handled. Duration 484 ms by bot id=7388826423
+2025-10-27 14:31:04,122 | INFO | aiogram.event: Update id=597483620 is handled. Duration 164 ms by bot id=7388826423
+2025-10-27 14:31:06,938 | INFO | aiogram.event: Update id=597483621 is handled. Duration 1620 ms by bot id=7388826423
+2025-10-27 14:39:17,793 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:39:17,794 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:39:18,086 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:39:27,770 | INFO | aiogram.event: Update id=597483622 is handled. Duration 3363 ms by bot id=7388826423
+2025-10-27 14:39:33,019 | INFO | aiogram.event: Update id=597483623 is handled. Duration 187 ms by bot id=7388826423
+2025-10-27 14:39:34,374 | INFO | aiogram.event: Update id=597483624 is handled. Duration 230 ms by bot id=7388826423
+2025-10-27 14:39:37,706 | INFO | aiogram.event: Update id=597483625 is handled. Duration 119 ms by bot id=7388826423
+2025-10-27 14:39:40,497 | INFO | aiogram.event: Update id=597483626 is handled. Duration 441 ms by bot id=7388826423
+2025-10-27 14:39:43,737 | INFO | aiogram.event: Update id=597483627 is handled. Duration 166 ms by bot id=7388826423
+2025-10-27 14:39:44,637 | INFO | aiogram.event: Update id=597483628 is handled. Duration 209 ms by bot id=7388826423
+2025-10-27 14:39:48,281 | INFO | aiogram.event: Update id=597483629 is handled. Duration 358 ms by bot id=7388826423
+2025-10-27 14:39:49,652 | INFO | aiogram.event: Update id=597483630 is handled. Duration 301 ms by bot id=7388826423
+2025-10-27 14:39:58,929 | INFO | aiogram.event: Update id=597483631 is handled. Duration 329 ms by bot id=7388826423
+2025-10-27 14:40:00,507 | INFO | aiogram.event: Update id=597483632 is handled. Duration 361 ms by bot id=7388826423
+2025-10-27 14:40:02,325 | INFO | aiogram.event: Update id=597483633 is handled. Duration 545 ms by bot id=7388826423
+2025-10-27 14:40:04,086 | INFO | aiogram.event: Update id=597483634 is handled. Duration 230 ms by bot id=7388826423
+2025-10-27 14:40:09,671 | INFO | aiogram.event: Update id=597483635 is handled. Duration 256 ms by bot id=7388826423
+2025-10-27 14:40:11,967 | INFO | aiogram.event: Update id=597483636 is handled. Duration 259 ms by bot id=7388826423
+2025-10-27 14:40:16,444 | INFO | aiogram.event: Update id=597483637 is handled. Duration 281 ms by bot id=7388826423
+2025-10-27 14:40:19,152 | INFO | aiogram.event: Update id=597483638 is handled. Duration 814 ms by bot id=7388826423
+2025-10-27 14:40:33,486 | INFO | aiogram.event: Update id=597483639 is handled. Duration 491 ms by bot id=7388826423
+2025-10-27 14:40:38,323 | INFO | aiogram.event: Update id=597483640 is handled. Duration 111 ms by bot id=7388826423
+2025-10-27 14:40:40,568 | INFO | aiogram.event: Update id=597483641 is handled. Duration 495 ms by bot id=7388826423
+2025-10-27 14:44:33,446 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:44:33,447 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:44:33,723 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:44:55,105 | INFO | aiogram.event: Update id=597483643 is handled. Duration 7426 ms by bot id=7388826423
+2025-10-27 14:44:58,586 | INFO | aiogram.event: Update id=597483644 is handled. Duration 109 ms by bot id=7388826423
+2025-10-27 14:45:01,624 | INFO | aiogram.event: Update id=597483645 is handled. Duration 126 ms by bot id=7388826423
+2025-10-27 14:45:03,153 | INFO | aiogram.event: Update id=597483646 is handled. Duration 133 ms by bot id=7388826423
+2025-10-27 14:45:04,471 | ERROR | ideahub: Unhandled error: HTTP Client says - ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1109, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 122, in start_connection
+    raise first_exception
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 73, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 208, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] Превышен таймаут семафора
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 181, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url, data=form, timeout=self.timeout if timeout is None else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1360, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 663, in _request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        req, traces=traces, timeout=real_timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 538, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1050, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1384, in _create_direct_connection
+    raise last_exc
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1353, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1124, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 25, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 56, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\fsm\middleware.py", line 42, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\middlewares\db.py", line 20, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 276, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 142, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\middlewares\db.py", line 20, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 137, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        observer=observer, update_type=update_type, event=telegram_event, **data
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 170, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 142, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 137, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        observer=observer, update_type=update_type, event=telegram_event, **data
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 162, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\handlers\admin.py", line 313, in clear_database
+    await message.answer("🧹 База данных успешно очищена.", reply_markup=get_admin_menu())
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\methods\base.py", line 84, in emit
+    return await bot(self)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 488, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 254, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 188, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}")
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+2025-10-27 14:45:04,971 | INFO | aiogram.event: Update id=597483642 is handled. Duration 21561 ms by bot id=7388826423
+2025-10-27 14:45:05,273 | INFO | aiogram.event: Update id=597483647 is handled. Duration 128 ms by bot id=7388826423
+2025-10-27 14:45:10,315 | INFO | aiogram.event: Update id=597483648 is handled. Duration 165 ms by bot id=7388826423
+2025-10-27 14:45:11,623 | INFO | aiogram.event: Update id=597483649 is handled. Duration 152 ms by bot id=7388826423
+2025-10-27 14:45:13,289 | INFO | aiogram.event: Update id=597483650 is handled. Duration 186 ms by bot id=7388826423
+2025-10-27 14:45:17,112 | INFO | aiogram.event: Update id=597483651 is handled. Duration 184 ms by bot id=7388826423
+2025-10-27 14:45:20,733 | INFO | aiogram.event: Update id=597483652 is handled. Duration 267 ms by bot id=7388826423
+2025-10-27 14:45:23,783 | INFO | aiogram.event: Update id=597483653 is handled. Duration 217 ms by bot id=7388826423
+2025-10-27 14:45:26,388 | INFO | aiogram.event: Update id=597483654 is handled. Duration 123 ms by bot id=7388826423
+2025-10-27 14:45:30,081 | INFO | aiogram.event: Update id=597483655 is handled. Duration 479 ms by bot id=7388826423
+2025-10-27 14:45:32,310 | INFO | aiogram.event: Update id=597483656 is handled. Duration 353 ms by bot id=7388826423
+2025-10-27 14:45:36,828 | INFO | aiogram.event: Update id=597483657 is handled. Duration 158 ms by bot id=7388826423
+2025-10-27 14:45:39,414 | INFO | aiogram.event: Update id=597483658 is handled. Duration 1600 ms by bot id=7388826423
+2025-10-27 14:49:12,154 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:49:12,154 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:49:13,425 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:49:44,274 | ERROR | ideahub: Unhandled error: HTTP Client says - ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1109, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 122, in start_connection
+    raise first_exception
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 73, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohappyeyeballs\impl.py", line 208, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] Превышен таймаут семафора
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 181, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url, data=form, timeout=self.timeout if timeout is None else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1360, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 663, in _request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        req, traces=traces, timeout=real_timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 538, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1050, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1384, in _create_direct_connection
+    raise last_exc
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1353, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\connector.py", line 1124, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 25, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 56, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\fsm\middleware.py", line 42, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\middlewares\db.py", line 20, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 276, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 142, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\middlewares\db.py", line 20, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 137, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        observer=observer, update_type=update_type, event=telegram_event, **data
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 170, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 142, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 137, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        observer=observer, update_type=update_type, event=telegram_event, **data
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\router.py", line 162, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\PycharmProjects\testbot_2_0\ideahub_bot\handlers\common.py", line 16, in start
+    await message.answer(
+    ...<2 lines>...
+    )
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\methods\base.py", line 84, in emit
+    return await bot(self)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 488, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 254, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ruslan\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 188, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}")
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientConnectorError: Cannot connect to host api.telegram.org:443 ssl:default [Превышен таймаут семафора]
+2025-10-27 14:49:47,687 | INFO | aiogram.event: Update id=597483659 is handled. Duration 24452 ms by bot id=7388826423
+2025-10-27 14:50:05,112 | INFO | aiogram.event: Update id=597483660 is handled. Duration 1375 ms by bot id=7388826423
+2025-10-27 14:50:08,850 | INFO | aiogram.event: Update id=597483661 is handled. Duration 107 ms by bot id=7388826423
+2025-10-27 14:50:10,224 | INFO | aiogram.event: Update id=597483662 is handled. Duration 110 ms by bot id=7388826423
+2025-10-27 14:50:13,089 | INFO | aiogram.event: Update id=597483663 is handled. Duration 110 ms by bot id=7388826423
+2025-10-27 14:50:14,445 | INFO | aiogram.event: Update id=597483664 is handled. Duration 246 ms by bot id=7388826423
+2025-10-27 14:50:16,991 | INFO | aiogram.event: Update id=597483665 is handled. Duration 120 ms by bot id=7388826423
+2025-10-27 14:50:19,320 | INFO | aiogram.event: Update id=597483666 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 14:50:23,205 | INFO | aiogram.event: Update id=597483667 is handled. Duration 340 ms by bot id=7388826423
+2025-10-27 14:50:25,556 | INFO | aiogram.event: Update id=597483668 is handled. Duration 342 ms by bot id=7388826423
+2025-10-27 14:50:30,047 | INFO | aiogram.event: Update id=597483669 is handled. Duration 104 ms by bot id=7388826423
+2025-10-27 14:50:32,607 | INFO | aiogram.event: Update id=597483670 is handled. Duration 1450 ms by bot id=7388826423
+2025-10-27 14:54:37,235 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:54:37,236 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:54:52,573 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:54:56,415 | INFO | aiogram.event: Update id=597483671 is handled. Duration 324 ms by bot id=7388826423
+2025-10-27 14:54:59,540 | INFO | aiogram.event: Update id=597483672 is handled. Duration 166 ms by bot id=7388826423
+2025-10-27 14:55:00,937 | INFO | aiogram.event: Update id=597483673 is handled. Duration 189 ms by bot id=7388826423
+2025-10-27 14:55:05,831 | INFO | aiogram.event: Update id=597483674 is handled. Duration 187 ms by bot id=7388826423
+2025-10-27 14:55:08,673 | INFO | aiogram.event: Update id=597483675 is handled. Duration 280 ms by bot id=7388826423
+2025-10-27 14:55:10,977 | INFO | aiogram.event: Update id=597483676 is handled. Duration 116 ms by bot id=7388826423
+2025-10-27 14:55:12,228 | INFO | aiogram.event: Update id=597483677 is handled. Duration 146 ms by bot id=7388826423
+2025-10-27 14:55:16,310 | INFO | aiogram.event: Update id=597483678 is handled. Duration 286 ms by bot id=7388826423
+2025-10-27 14:55:22,420 | INFO | aiogram.event: Update id=597483679 is handled. Duration 321 ms by bot id=7388826423
+2025-10-27 14:55:25,549 | INFO | aiogram.event: Update id=597483680 is handled. Duration 434 ms by bot id=7388826423
+2025-10-27 14:55:29,465 | INFO | aiogram.event: Update id=597483681 is handled. Duration 373 ms by bot id=7388826423
+2025-10-27 14:55:35,172 | INFO | aiogram.event: Update id=597483682 is handled. Duration 141 ms by bot id=7388826423
+2025-10-27 14:55:38,418 | INFO | aiogram.event: Update id=597483683 is handled. Duration 1483 ms by bot id=7388826423
+2025-10-27 14:55:52,746 | INFO | aiogram.event: Update id=597483684 is handled. Duration 126 ms by bot id=7388826423
+2025-10-27 14:57:05,652 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:57:05,652 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:57:06,942 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-27 14:57:13,204 | INFO | aiogram.event: Update id=597483685 is handled. Duration 330 ms by bot id=7388826423
+2025-10-27 14:57:16,521 | INFO | aiogram.event: Update id=597483686 is handled. Duration 113 ms by bot id=7388826423
+2025-10-27 14:57:19,264 | INFO | aiogram.event: Update id=597483687 is handled. Duration 133 ms by bot id=7388826423
+2025-10-27 14:57:22,714 | INFO | aiogram.event: Update id=597483688 is handled. Duration 171 ms by bot id=7388826423
+2025-10-27 14:57:24,327 | INFO | aiogram.event: Update id=597483689 is handled. Duration 309 ms by bot id=7388826423
+2025-10-27 14:57:26,715 | INFO | aiogram.event: Update id=597483690 is handled. Duration 153 ms by bot id=7388826423
+2025-10-27 14:57:27,781 | INFO | aiogram.event: Update id=597483691 is handled. Duration 134 ms by bot id=7388826423
+2025-10-27 14:57:33,306 | INFO | aiogram.event: Update id=597483692 is handled. Duration 1138 ms by bot id=7388826423
+2025-10-27 14:59:23,611 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-27 14:59:23,611 | INFO | aiogram.dispatcher: Start polling
+2025-10-27 14:59:23,931 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
