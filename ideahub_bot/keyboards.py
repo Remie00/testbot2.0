@@ -3,10 +3,11 @@ from aiogram import types
 
 def get_user_menu() -> types.ReplyKeyboardMarkup:
     kb = [
-        [types.KeyboardButton(text="🆕 Новая идея / заказ")],
-        [types.KeyboardButton(text="📦 Мои заказы")],
-        [types.KeyboardButton(text="🔐 Войти в админ-панель")],
-        [types.KeyboardButton(text="👤 Моя статистика")],
+        [types.KeyboardButton(text="💡 Новая идея / Заказ")],
+        [types.KeyboardButton(text="📂 Мои заказы / публикации")],
+        [types.KeyboardButton(text="📜 Правила")],
+        [types.KeyboardButton(text="🛠 Админ-панель / Модерация")],
+        [types.KeyboardButton(text="👤 Мой профиль")],
         [types.KeyboardButton(text="❓ Помощь")],
     ]
     return types.ReplyKeyboardMarkup(keyboard=kb, resize_keyboard=True)
@@ -14,11 +15,10 @@ def get_user_menu() -> types.ReplyKeyboardMarkup:
 
 def get_admin_menu() -> types.ReplyKeyboardMarkup:
     kb = [
-        [types.KeyboardButton(text="🆕 Новая идея / заказ")],
-        [types.KeyboardButton(text="📦 Мои заказы")],
-        [types.KeyboardButton(text="🛠 Управление черновиками")],
+        [types.KeyboardButton(text="💡 Новая идея / Заказ")],
+        [types.KeyboardButton(text="📂 Мои заказы / публикации")],
+        [types.KeyboardButton(text="📋 Модерация черновиков")],
         [types.KeyboardButton(text="🚪 Выйти из админ-панели")],
         [types.KeyboardButton(text="❓ Помощь")],
     ]
     return types.ReplyKeyboardMarkup(keyboard=kb, resize_keyboard=True)
-

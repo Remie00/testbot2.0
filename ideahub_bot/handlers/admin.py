@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 from typing import Optional, Tuple
 
 from aiogram import Router, F, types, Bot
@@ -13,11 +13,11 @@ from ideahub_bot.database.db import Database
 from ideahub_bot.keyboards import get_admin_menu, get_user_menu
 from ideahub_bot.services.draft_nav import DraftNavigator
 from ideahub_bot.utils.channel import build_channel_post_link
+from ideahub_bot.bans import BANNED, save_banned
 
 
 logger = logging.getLogger(__name__)
 router = Router(name=__name__)
-
 
 # ================= FSM ======================
 
@@ -29,13 +29,17 @@ class EditDraft(StatesGroup):
     waiting_input = State()
 
 
-# ================= Навигатор ======================
+class DeleteDraft(StatesGroup):
+    waiting_reason = State()
+
+
+# ================= Навигатор черновиков ======================
 draft_nav = DraftNavigator()
 
-# ================= Хэндлеры ======================
+# ================= Админ меню ======================
 
 @router.message(Command("admin"))
-@router.message(F.text == "🔐 Войти в админ-панель")
+@router.message(F.text == "🛠 Админ-панель / Модерация")
 async def admin_login(message: types.Message, state: FSMContext) -> None:
     if message.from_user.id in ADMINS:
         await message.answer("Вы уже в админ-панели.", reply_markup=get_admin_menu())
@@ -58,18 +62,18 @@ async def check_admin_password(message: types.Message, state: FSMContext) -> Non
     if message.text and message.text.strip() == ADMIN_PASSWORD:
         ADMINS.add(message.from_user.id)
         save_admins()
-        await message.answer("Готово. Добро пожаловать в админ-панель!", reply_markup=get_admin_menu())
+        await message.answer("✅ Добро пожаловать в админ-панель!", reply_markup=get_admin_menu())
     else:
-        await message.answer("Неверный пароль.", reply_markup=get_user_menu())
+        await message.answer("❌ Неверный пароль.", reply_markup=get_user_menu())
     await state.clear()
 
 
-# ================== Черновики =====================
+# ================== Панель черновиков =====================
 
-@router.message(F.text.in_(["🛠 Управление черновиками", "📋 Показать черновики"]))
+@router.message(F.text.in_(["📋 Модерация черновиков", "📜 Просмотр черновиков"]))
 async def admin_panel(message: types.Message, db: Database) -> None:
     if message.from_user.id not in ADMINS:
-        return await message.answer("Недостаточно прав.", reply_markup=get_user_menu())
+        return await message.answer("🚫 Доступ запрещён.", reply_markup=get_user_menu())
 
     total = await db.count_drafts()
     if total <= 0:
@@ -86,19 +90,29 @@ async def show_draft(message: types.Message, db: Database, uid: Optional[int] = 
     idx = draft_nav.get(uid)
     total = await db.count_drafts()
     if total <= 0 or idx < 0 or idx >= total:
-        return await message.answer("Не найден черновик.")
+        return await message.answer("Нет доступных черновиков.")
 
     draft = await db.get_draft_by_index(idx)
     if not draft:
-        return await message.answer("Не найден черновик.")
+        return await message.answer("Нет доступных черновиков.")
 
-    nav_kb = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="◀️ Назад", callback_data="prev"),
-         InlineKeyboardButton(text="Вперёд ▶️", callback_data="next")],
+    # Клавиатура управления
+    kb_rows = [
+        [InlineKeyboardButton(text="⬅️ Назад", callback_data="prev"),
+         InlineKeyboardButton(text="Вперёд ➡️", callback_data="next")],
         [InlineKeyboardButton(text="✏️ Редактировать", callback_data="edit")],
-        [InlineKeyboardButton(text="🚀 Опубликовать", callback_data="publish")],
-        [InlineKeyboardButton(text="❌ Закрыть", callback_data="exit")],
-    ])
+        [InlineKeyboardButton(text="✅ Опубликовать", callback_data="publish")],
+        [InlineKeyboardButton(text="🗑 Удалить черновик", callback_data="delete")],
+    ]
+
+    author_id = int(draft.get("author_id") or 0)
+    if author_id in BANNED:
+        kb_rows.append([InlineKeyboardButton(text="🔓 Разбанить автора", callback_data="unban")])
+    else:
+        kb_rows.append([InlineKeyboardButton(text="🚫 Забанить автора", callback_data="ban_reason")])
+
+    kb_rows.append([InlineKeyboardButton(text="✖️ Закрыть", callback_data="exit")])
+    nav_kb = InlineKeyboardMarkup(inline_keyboard=kb_rows)
 
     media_type: Optional[str] = draft.get("media_type")
     file_id: Optional[str] = draft.get("file_id")
@@ -111,13 +125,13 @@ async def show_draft(message: types.Message, db: Database, uid: Optional[int] = 
         await message.answer(draft.get("caption") or "", reply_markup=nav_kb)
 
 
-# ============== Навигация между черновиками ==============
+# ============== Навигация по черновикам ==============
 
 @router.callback_query(F.data.in_(["next", "prev"]))
 async def carousel_nav(callback: types.CallbackQuery, db: Database) -> None:
     uid = callback.from_user.id
     if uid not in ADMINS:
-        return await callback.answer("Недостаточно прав.")
+        return await callback.answer("🚫 Нет доступа.")
 
     total = await db.count_drafts()
     if total <= 0:
@@ -134,7 +148,7 @@ async def carousel_nav(callback: types.CallbackQuery, db: Database) -> None:
         pass
 
     await show_draft(callback.message, db, uid=uid)
-    await callback.answer()  # ✅ Telegram не зависает
+    await callback.answer()
 
 
 @router.callback_query(F.data == "exit")
@@ -143,7 +157,7 @@ async def exit_panel(callback: types.CallbackQuery) -> None:
         await callback.message.delete()
     except Exception:
         pass
-    await callback.answer("Закрыто ✅")  # ✅ Telegram получает ответ
+    await callback.answer("Закрыто.")
 
 
 # ============== Редактирование черновика ==============
@@ -152,7 +166,7 @@ async def exit_panel(callback: types.CallbackQuery) -> None:
 async def edit_draft_start(callback: types.CallbackQuery, state: FSMContext, db: Database) -> None:
     uid = callback.from_user.id
     if uid not in ADMINS:
-        return await callback.answer("Недостаточно прав.")
+        return await callback.answer("Нет доступа.")
 
     idx = draft_nav.get(uid)
     total = await db.count_drafts()
@@ -160,8 +174,23 @@ async def edit_draft_start(callback: types.CallbackQuery, state: FSMContext, db:
         return await callback.answer("Черновик не найден.")
 
     await state.set_state(EditDraft.waiting_input)
-    await callback.message.answer("Отправьте новый текст, фото или видео. Команда /cancel — отмена.")
-    await callback.answer("Режим редактирования активирован ✏️")  # ✅
+    kb = types.ReplyKeyboardMarkup(
+        keyboard=[
+            [types.KeyboardButton(text="✏️ Изменить текст")],
+            [types.KeyboardButton(text="🖼 Добавить фото/видео")],
+            [types.KeyboardButton(text="❌ Отмена редактирования")],
+        ],
+        resize_keyboard=True,
+    )
+    try:
+        await callback.message.answer(
+            "Редактирование черновика. Выберите действие или просто отправьте новый текст/медиа.\nДля отмены используйте кнопку ниже.",
+            reply_markup=kb,
+        )
+    except Exception:
+        pass
+    await callback.message.answer("✏️ Пришлите новый текст или медиа, чтобы заменить содержимое.\nДля отмены — /cancel")
+    await callback.answer("Режим редактирования включён.")
 
 
 @router.message(EditDraft.waiting_input)
@@ -169,8 +198,15 @@ async def apply_edit(message: types.Message, state: FSMContext, db: Database) ->
     uid = message.from_user.id
     if uid not in ADMINS:
         await state.clear()
-        return await message.answer("Нет прав.")
+        return await message.answer("Нет доступа.")
 
+    # Обработка /cancel в режиме редактирования
+    if message.text:
+        cmd = (message.text or "").strip().split()[0].lower()
+        if cmd.startswith("/cancel"):
+            await state.clear()
+            await message.answer("Отменено.", reply_markup=types.ReplyKeyboardRemove())
+            return await show_draft(message, db, uid=uid)
     idx = draft_nav.get(uid)
     total = await db.count_drafts()
     if idx < 0 or idx >= total:
@@ -182,8 +218,21 @@ async def apply_edit(message: types.Message, state: FSMContext, db: Database) ->
         await state.clear()
         return await message.answer("Черновик не найден.")
 
+    # Handle edit menu choices and cancel
+    if message.text in ("❌ Отмена редактирования", "❌ Отмена"):
+        await state.clear()
+        await message.answer("Отменено.", reply_markup=types.ReplyKeyboardRemove())
+        return await show_draft(message, db, uid=uid)
+    if message.text == "🖼 Добавить фото/видео":
+        await message.answer("Пришлите фото или видео для черновика. Или нажмите '❌ Отмена'.")
+        return
+    if message.text == "✏️ Изменить текст":
+        await message.answer("Отправьте новый текст (подпись) для черновика. Или нажмите '❌ Отмена'.")
+        return
+
     new_caption: Optional[str] = None
     new_media: Optional[Tuple[str, str]] = None
+
     if message.photo:
         new_media = ("photo", message.photo[-1].file_id)
     elif message.video:
@@ -198,7 +247,7 @@ async def apply_edit(message: types.Message, state: FSMContext, db: Database) ->
 
     await db.update_draft(draft_id=int(draft["id"]), caption=new_caption, media=new_media)
     await state.clear()
-    await message.answer("Сохранено. Черновик обновлён.")
+    await message.answer("✅ Черновик обновлён.")
     await show_draft(message, db, uid=uid)
 
 
@@ -208,17 +257,17 @@ async def cancel_edit(message: types.Message, state: FSMContext, db: Database) -
     if cur_state == EditDraft.waiting_input.state:
         uid = message.from_user.id
         await state.clear()
-        await message.answer("Отменено.")
+        await message.answer("Отменено.", reply_markup=types.ReplyKeyboardRemove())
         await show_draft(message, db, uid=uid)
 
 
-# ============== Публикация поста ==============
+# ============== Публикация ==============
 
 @router.callback_query(F.data == "publish")
 async def publish(callback: types.CallbackQuery, db: Database, bot: Bot) -> None:
     uid = callback.from_user.id
     if uid not in ADMINS:
-        return await callback.answer("Недостаточно прав.")
+        return await callback.answer("Нет доступа.")
 
     idx = draft_nav.get(uid)
     draft = await db.pop_draft_by_index(idx)
@@ -238,11 +287,14 @@ async def publish(callback: types.CallbackQuery, db: Database, bot: Bot) -> None
 
     kb = None
     if draft.get("is_order"):
-        kb = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="🧰 Готов выполнить заказ", callback_data=f"take_order_{entry_id}")]
-        ])
+        kb = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text="🤝 Взять заказ", callback_data=f"take_order_{entry_id}")],
+                [InlineKeyboardButton(text="🔒 Закрыть заказ", callback_data=f"close_order_{entry_id}")]
+            ]
+        )
 
-    sent: Optional[types.Message] = None
+
     if media and media[0] == "photo":
         sent = await bot.send_photo(CHANNEL_ID, media[1], caption=draft.get("caption"), reply_markup=kb)
     elif media and media[0] == "video":
@@ -251,18 +303,16 @@ async def publish(callback: types.CallbackQuery, db: Database, bot: Bot) -> None
         sent = await bot.send_message(CHANNEL_ID, draft.get("caption") or "", reply_markup=kb)
 
     try:
-        channel_msg_id = sent.message_id if sent else None
-        await db.set_entry_channel_message_id(entry_id, channel_msg_id)
+        if sent:
+            await db.set_entry_channel_message_id(entry_id, sent.message_id)
     except Exception:
         logger.exception("Failed to update channel_message_id for entry %s", entry_id)
 
-   
-    await callback.answer("Опубликовано ✅")  # ✅ Telegram получает ответ
+    await callback.answer("✅ Опубликовано.")
     try:
         await callback.message.delete()
     except Exception:
         pass
-
 
     total = await db.count_drafts()
     if total:
@@ -270,47 +320,188 @@ async def publish(callback: types.CallbackQuery, db: Database, bot: Bot) -> None
         await show_draft(callback.message, db, uid=uid)
 
 
-# ============== Отклик на заказ ==============
+# ============== Бан / Разбан автора ==============
 
-@router.callback_query(F.data.startswith("take_order_"))
-async def take_order(callback: types.CallbackQuery, db: Database, bot: Bot) -> None:
+@router.callback_query(F.data == "ban")
+async def ban_author(callback: types.CallbackQuery, db: Database) -> None:
+    uid = callback.from_user.id
+    if uid not in ADMINS:
+        return await callback.answer("Нет доступа.")
+    idx = draft_nav.get(uid)
+    draft = await db.get_draft_by_index(idx)
+    if not draft:
+        return await callback.answer("Черновик не найден.")
+    author_id = int(draft.get("author_id") or 0)
+    BANNED.add(author_id)
+    save_banned()
+    await callback.answer("🚫 Пользователь забанен.")
     try:
-        entry_id = int(callback.data.split("_")[2])
-    except Exception:
-        return await callback.answer("Ошибка.")
-
-    async with db.conn.execute("SELECT author_id, is_order FROM entries WHERE id = ?", (entry_id,)) as cur:
-        row = await cur.fetchone()
-    if not row or not row["is_order"]:
-        return await callback.answer("Не заказ.")
-
-    author_id = int(row["author_id"])
-    try:
-        await db.take_order(entry_id, callback.from_user.id)
-    except Exception:
-        logger.exception("Failed to record order take: entry=%s user=%s", entry_id, callback.from_user.id)
-
-    name = callback.from_user.username or callback.from_user.full_name
-    await callback.message.reply(f"✅ @{name} откликнулся(лась) на этот заказ!")
-    await callback.answer("Отклик отправлен ✅", show_alert=True)  # ✅ Telegram больше не “ждёт”
-
-    try:
-        await bot.send_message(author_id, f"У вашего заказа новый отклик: @{name}")
+        await callback.message.delete()
     except Exception:
         pass
+    await show_draft(callback.message, db, uid=uid)
 
-# ================= Очистка базы (только для админов) =================
 
-@router.message(Command("clear_db"))
-async def clear_database(message: types.Message, db: Database) -> None:
-    """Очищает таблицы entries, drafts и order_takes (только для админов)."""
-    if message.from_user.id not in ADMINS:
-        return await message.answer("⛔ У вас нет прав на очистку базы.", reply_markup=get_user_menu())
+@router.callback_query(F.data == "unban")
+async def unban_author(callback: types.CallbackQuery, db: Database) -> None:
+    uid = callback.from_user.id
+    if uid not in ADMINS:
+        return await callback.answer("Нет доступа.")
+    idx = draft_nav.get(uid)
+    draft = await db.get_draft_by_index(idx)
+    if not draft:
+        return await callback.answer("Черновик не найден.")
+    author_id = int(draft.get("author_id") or 0)
+    if author_id in BANNED:
+        BANNED.discard(author_id)
+        save_banned()
+    await callback.answer("🔓 Пользователь разбанен.")
+    try:
+        await callback.message.delete()
+    except Exception:
+        pass
+    await show_draft(callback.message, db, uid=uid)
+# ============== Удаление черновика ==============
+@router.callback_query(F.data == "delete")
+async def delete_draft_start(callback: types.CallbackQuery, state: FSMContext, db: Database) -> None:
+    uid = callback.from_user.id
+    if uid not in ADMINS:
+        return await callback.answer("Нет доступа.")
 
-    await db.conn.execute("DELETE FROM entries")
-    await db.conn.execute("DELETE FROM drafts")
-    await db.conn.execute("DELETE FROM order_takes")
-    await db.conn.commit()
+    idx = draft_nav.get(uid)
+    total = await db.count_drafts()
+    if idx < 0 or idx >= total:
+        return await callback.answer("Черновик не найден.")
 
-    await message.answer("🧹 База данных успешно очищена.", reply_markup=get_admin_menu())
+    await state.set_state(DeleteDraft.waiting_reason)
+    try:
+        await callback.message.answer("Пожалуйста, укажите причину удаления черновика:")
+    except Exception:
+        pass
+    await callback.answer("Введите причину удаления.")
+
+
+# ============== Бан с уведомлением ==============
+class BanUser(StatesGroup):
+    waiting_reason = State()
+
+@router.callback_query(F.data == "ban_reason")
+async def ban_with_reason(callback: types.CallbackQuery, state: FSMContext, db: Database) -> None:
+    uid = callback.from_user.id
+    if uid not in ADMINS:
+        return await callback.answer("Нет прав.")
+    idx = draft_nav.get(uid)
+    draft = await db.get_draft_by_index(idx)
+    if not draft:
+        return await callback.answer("Черновик не найден.")
+    author_id = int(draft.get("author_id") or 0)
+    await state.set_state(BanUser.waiting_reason)
+    await state.update_data(ban_author_id=author_id)
+    kb = types.ReplyKeyboardMarkup(
+        keyboard=[[types.KeyboardButton(text="❌ Отмена")]], resize_keyboard=True
+    )
+    await callback.message.answer("Укажите причину бана (или нажмите '❌ Отмена').", reply_markup=kb)
+    await callback.answer()
+
+@router.message(BanUser.waiting_reason)
+async def ban_reason_apply(message: types.Message, state: FSMContext, db: Database, bot: Bot) -> None:
+    uid = message.from_user.id
+    if uid not in ADMINS:
+        await state.clear()
+        return await message.answer("Нет прав.")
+    data = await state.get_data()
+    author_id = int(data.get("ban_author_id") or 0)
+    reason = (message.text or "").strip()
+    if reason == "❌ Отмена":
+        await state.clear()
+        await message.answer("Отменено.", reply_markup=types.ReplyKeyboardRemove())
+        return await show_draft(message, db, uid=uid)
+    if not reason:
+        reason = "Публикация не была допущена в канал в связи с правилами пользованиями."
+    BANNED.add(author_id)
+    save_banned()
+    await state.clear()
+    try:
+        await bot.send_message(author_id, f"Вы были забанены. Причина: {reason}")
+    except Exception:
+        pass
+    await message.answer("Пользователь забанен и оповещен.")
+    await show_draft(message, db, uid=uid)
+
+
+
+# ============== Закрытие заказа ==============
+@router.callback_query(F.data.startswith("close_order_"))
+async def close_order(callback: types.CallbackQuery, db: Database, bot: Bot) -> None:
+    try:
+        entry_id = int((callback.data or "").split("_", 2)[2])
+    except Exception:
+        return await callback.answer("Некорректный запрос.")
+
+    entry = await db.get_entry(entry_id)
+    if not entry or not entry.get("is_order"):
+        return await callback.answer("Это не заказ.")
+    if int(entry.get("is_closed") or 0) == 1:
+        return await callback.answer("Заказ уже закрыт.")
+
+    uid = callback.from_user.id
+    author_id = int(entry.get("author_id") or 0)
+    if uid != author_id:
+        return await callback.answer("Только автор может закрыть заказ.")
+
+    await db.close_order(entry_id)
+
+    ch_msg_id = entry.get("channel_message_id")
+    if ch_msg_id:
+        try:
+            if entry.get("media_type") in ("photo", "video"):
+                cap = (entry.get("caption") or "").strip()
+                upd = "\n\nUPD: заказ закрыт"
+                await bot.edit_message_caption(
+                    chat_id=CHANNEL_ID,
+                    message_id=int(ch_msg_id),
+                    caption=(cap + upd)[:1024],
+                )
+            else:
+                txt = (entry.get("caption") or "").strip()
+                upd = "\n\nUPD: заказ закрыт"
+                await bot.edit_message_text(
+                    chat_id=CHANNEL_ID,
+                    message_id=int(ch_msg_id),
+                    text=(txt + upd),
+                )
+        except Exception:
+            pass
+
+    await callback.answer("Заказ закрыт.")
+
+@router.message(DeleteDraft.waiting_reason)
+async def delete_draft_apply(message: types.Message, state: FSMContext, db: Database) -> None:
+    uid = message.from_user.id
+    if uid not in ADMINS:
+        await state.clear()
+        return await message.answer("Нет прав.")
+    if (message.text or "").strip() == "❌ Отмена":
+        await state.clear()
+        await message.answer("Отменено.", reply_markup=types.ReplyKeyboardRemove())
+        return await show_draft(message, db, uid=uid)
+    idx = draft_nav.get(uid)
+    draft = await db.get_draft_by_index(idx)
+    if not draft:
+        await state.clear()
+        return await message.answer("Черновик не найден.")
+    ok = await db.delete_draft(int(draft["id"]))
+    await state.clear()
+    if ok:
+        await message.answer("🗑 Черновик удален.")
+    else:
+        await message.answer("Не удалось удалить черновик.")
+    total = await db.count_drafts()
+    if total > 0:
+        draft_nav.set(uid, min(idx, total - 1))
+        await show_draft(message, db, uid=uid)
+    else:
+        await message.answer("Черновиков больше нет.")
+
+
 

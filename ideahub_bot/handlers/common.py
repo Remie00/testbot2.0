@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 from aiogram import Router, F, types
 from aiogram.filters import Command
 
@@ -40,10 +40,27 @@ async def help_info(message: types.Message) -> None:
         await message.answer("Главное меню:", reply_markup=get_user_menu())
 
 
-@router.message(F.text == "🔙 Вернуться в меню")
+@router.message(F.text.in_(
+    [
+        "🔙 Вернуться в меню",
+        "⬅️ Назад в меню",
+    ]
+))
 async def back_to_menu(message: types.Message) -> None:
     if message.from_user.id in ADMINS:
         await message.answer("Главное меню (админ):", reply_markup=get_admin_menu())
     else:
         await message.answer("Главное меню:", reply_markup=get_user_menu())
 
+@router.message(F.text == "📜 Правила")
+async def rules(message: types.Message) -> None:
+    text = (
+        "Правила публикаций и заказов:\n\n"
+        "1) Без спама и мошенничества.\n"
+        "2) Запрещены оскорбления и токсичное поведение.\n"
+        "3) Заказы должны содержать понятные требования и сроки.\n"
+        "4) Запрещён контент 18+, политика и незаконная деятельность.\n"
+        "5) Админы вправе отклонять публикации без объяснения причин.\n\n"
+        "Нарушение правил может привести к бану."
+    )
+    await message.answer(text)

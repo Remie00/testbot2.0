@@ -35,6 +35,7 @@ class Database:
                 file_id TEXT,
                 is_order INTEGER NOT NULL DEFAULT 0,
                 is_published INTEGER NOT NULL DEFAULT 0,
+                is_closed INTEGER NOT NULL DEFAULT 0,
                 channel_message_id INTEGER,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
@@ -58,6 +59,11 @@ class Database:
             );
             """
         )
+        # -- Try to add missing columns for existing DBs
+        try:
+            await self.conn.execute("ALTER TABLE entries ADD COLUMN is_closed INTEGER NOT NULL DEFAULT 0")
+        except Exception:
+            pass
         await self.conn.commit()
 
     # Drafts
@@ -115,13 +121,37 @@ class Database:
         await self.conn.commit()
 
     async def pop_draft_by_index(self, index: int) -> Optional[Dict[str, Any]]:
-        # Fetch draft
-        draft = await self.get_draft_by_index(index)
-        if not draft:
-            return None
-        await self.conn.execute("DELETE FROM drafts WHERE id = ?", (draft["id"],))
+        # Atomically fetch and delete draft by index to avoid races
+        await self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            async with self.conn.execute(
+                "SELECT * FROM drafts ORDER BY created_at ASC, id ASC LIMIT 1 OFFSET ?",
+                (index,),
+            ) as cur:
+                row = await cur.fetchone()
+            if not row:
+                await self.conn.execute("ROLLBACK")
+                return None
+            draft = dict(row)
+            cur2 = await self.conn.execute("DELETE FROM drafts WHERE id = ?", (draft["id"],))
+            # If nothing was deleted, someone else removed it
+            if cur2.rowcount == 0:
+                await self.conn.execute("ROLLBACK")
+                return None
+            await self.conn.commit()
+            return draft
+        except Exception:
+            await self.conn.execute("ROLLBACK")
+            raise
+
+    async def delete_draft(self, draft_id: int) -> bool:
+        await self.conn.execute("DELETE FROM drafts WHERE id = ?", (draft_id,))
+        # Use SQLite changes() to detect affected rows reliably
+        async with self.conn.execute("SELECT changes() AS c") as cur:
+            row = await cur.fetchone()
+            affected = int(row["c"]) if row else 0
         await self.conn.commit()
-        return draft
+        return affected > 0
 
     # Entries
     async def create_entry(
@@ -137,8 +167,8 @@ class Database:
             media_type, file_id = media
         cur = await self.conn.execute(
             """
-            INSERT INTO entries (author_id, caption, media_type, file_id, is_order, is_published)
-            VALUES (?, ?, ?, ?, ?, 1)
+            INSERT INTO entries (author_id, caption, media_type, file_id, is_order, is_published, is_closed)
+            VALUES (?, ?, ?, ?, ?, 1, 0)
             """,
             (author_id, caption, media_type, file_id, int(is_order)),
         )
@@ -205,3 +235,31 @@ class Database:
             row = await cur.fetchone()
             return int(row["c"]) if row else 0
 
+    # Entry helpers
+    async def get_entry(self, entry_id: int) -> Optional[Dict[str, Any]]:
+        async with self.conn.execute(
+            "SELECT * FROM entries WHERE id = ?",
+            (entry_id,),
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+    async def is_order_participant(self, entry_id: int, user_id: int) -> bool:
+        async with self.conn.execute(
+            "SELECT 1 FROM entries WHERE id = ? AND author_id = ?",
+            (entry_id, user_id),
+        ) as cur1:
+            if await cur1.fetchone():
+                return True
+        async with self.conn.execute(
+            "SELECT 1 FROM order_takes WHERE entry_id = ? AND freelancer_id = ?",
+            (entry_id, user_id),
+        ) as cur2:
+            return (await cur2.fetchone()) is not None
+
+    async def close_order(self, entry_id: int) -> None:
+        await self.conn.execute(
+            "UPDATE entries SET is_closed = 1 WHERE id = ?",
+            (entry_id,),
+        )
+        await self.conn.commit()
