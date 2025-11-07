@@ -685,3 +685,70 @@ aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientConnectorError
 2025-10-30 15:50:18,830 | INFO | aiogram.event: Update id=597483873 is handled. Duration 313 ms by bot id=7388826423
 2025-10-30 15:50:20,943 | INFO | aiogram.event: Update id=597483874 is handled. Duration 136 ms by bot id=7388826423
 2025-10-30 15:50:43,283 | INFO | aiogram.event: Update id=597483875 is handled. Duration 458 ms by bot id=7388826423
+2025-10-30 16:10:32,376 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-30 16:10:32,376 | INFO | aiogram.dispatcher: Start polling
+2025-10-30 16:10:32,693 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-30 16:10:35,564 | INFO | aiogram.event: Update id=597483876 is handled. Duration 329 ms by bot id=7388826423
+2025-10-30 16:10:45,919 | INFO | aiogram.event: Update id=597483877 is handled. Duration 128 ms by bot id=7388826423
+2025-10-30 16:10:48,032 | INFO | aiogram.event: Update id=597483878 is handled. Duration 119 ms by bot id=7388826423
+2025-10-30 16:10:49,190 | INFO | aiogram.event: Update id=597483879 is handled. Duration 169 ms by bot id=7388826423
+2025-10-30 16:10:52,009 | INFO | aiogram.event: Update id=597483880 is handled. Duration 243 ms by bot id=7388826423
+2025-10-30 16:10:55,854 | INFO | aiogram.event: Update id=597483881 is handled. Duration 245 ms by bot id=7388826423
+2025-10-30 16:10:57,898 | INFO | aiogram.event: Update id=597483882 is handled. Duration 121 ms by bot id=7388826423
+2025-10-30 16:11:02,141 | INFO | aiogram.event: Update id=597483883 is handled. Duration 158 ms by bot id=7388826423
+2025-10-30 16:11:02,449 | INFO | aiogram.event: Update id=597483884 is handled. Duration 223 ms by bot id=7388826423
+2025-10-30 16:11:04,005 | INFO | aiogram.event: Update id=597483885 is handled. Duration 130 ms by bot id=7388826423
+2025-10-30 16:11:10,307 | INFO | aiogram.event: Update id=597483886 is handled. Duration 776 ms by bot id=7388826423
+2025-10-30 16:11:18,099 | INFO | aiogram.event: Update id=597483887 is handled. Duration 276 ms by bot id=7388826423
+2025-10-30 16:11:24,202 | INFO | aiogram.event: Update id=597483888 is handled. Duration 363 ms by bot id=7388826423
+2025-10-30 16:11:27,408 | INFO | aiogram.event: Update id=597483889 is handled. Duration 249 ms by bot id=7388826423
+2025-10-30 16:51:52,040 | INFO | aiogram.event: Update id=597483890 is handled. Duration 366 ms by bot id=7388826423
+2025-10-30 18:19:29,392 | INFO | ideahub: 🚀 Bot starting polling...
+2025-10-30 18:19:29,392 | INFO | aiogram.dispatcher: Start polling
+2025-10-30 18:19:29,717 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-10-30 18:19:29,859 | INFO | aiogram.event: Update id=597483958 is not handled. Duration 26 ms by bot id=7388826423
+2025-10-30 18:19:29,859 | INFO | aiogram.event: Update id=597483959 is not handled. Duration 26 ms by bot id=7388826423
+2025-10-30 18:19:30,132 | INFO | aiogram.event: Update id=597483957 is handled. Duration 300 ms by bot id=7388826423
+2025-10-30 18:19:30,161 | INFO | aiogram.event: Update id=597483954 is handled. Duration 329 ms by bot id=7388826423
+2025-10-30 18:19:30,169 | INFO | aiogram.event: Update id=597483960 is handled. Duration 336 ms by bot id=7388826423
+2025-10-30 18:19:30,184 | INFO | aiogram.event: Update id=597483952 is handled. Duration 353 ms by bot id=7388826423
+2025-10-30 18:19:30,206 | INFO | aiogram.event: Update id=597483955 is handled. Duration 374 ms by bot id=7388826423
+2025-10-30 18:19:30,225 | INFO | aiogram.event: Update id=597483949 is handled. Duration 394 ms by bot id=7388826423
+2025-10-30 18:19:30,245 | INFO | aiogram.event: Update id=597483950 is handled. Duration 415 ms by bot id=7388826423
+2025-10-30 18:19:30,270 | INFO | aiogram.event: Update id=597483951 is handled. Duration 439 ms by bot id=7388826423
+2025-10-30 18:19:30,300 | INFO | aiogram.event: Update id=597483953 is handled. Duration 468 ms by bot id=7388826423
+2025-10-30 18:19:42,628 | INFO | aiogram.event: Update id=597483961 is handled. Duration 200 ms by bot id=7388826423
+2025-10-30 18:19:47,906 | INFO | aiogram.event: Update id=597483962 is handled. Duration 143 ms by bot id=7388826423
+2025-10-30 18:19:52,981 | INFO | aiogram.event: Update id=597483963 is handled. Duration 144 ms by bot id=7388826423
+2025-10-30 18:19:54,707 | INFO | aiogram.event: Update id=597483964 is handled. Duration 215 ms by bot id=7388826423
+2025-10-30 18:19:57,216 | INFO | aiogram.event: Update id=597483965 is handled. Duration 129 ms by bot id=7388826423
+2025-10-30 18:20:03,244 | INFO | aiogram.event: Update id=597483966 is handled. Duration 168 ms by bot id=7388826423
+2025-10-30 18:20:05,750 | INFO | aiogram.event: Update id=597483967 is handled. Duration 158 ms by bot id=7388826423
+2025-10-30 18:20:53,524 | INFO | aiogram.event: Update id=597483968 is handled. Duration 507 ms by bot id=7388826423
+2025-10-30 18:20:58,685 | INFO | aiogram.event: Update id=597483969 is handled. Duration 139 ms by bot id=7388826423
+2025-10-30 18:21:00,569 | INFO | aiogram.event: Update id=597483970 is handled. Duration 162 ms by bot id=7388826423
+2025-10-30 18:21:05,138 | INFO | aiogram.event: Update id=597483971 is handled. Duration 134 ms by bot id=7388826423
+2025-10-30 18:21:11,987 | INFO | aiogram.event: Update id=597483972 is handled. Duration 151 ms by bot id=7388826423
+2025-10-30 18:21:15,098 | INFO | aiogram.event: Update id=597483973 is handled. Duration 381 ms by bot id=7388826423
+2025-10-30 18:21:19,778 | INFO | aiogram.event: Update id=597483974 is handled. Duration 397 ms by bot id=7388826423
+2025-11-03 13:32:42,397 | INFO | ideahub: 🚀 Bot starting polling...
+2025-11-03 13:32:42,398 | INFO | aiogram.dispatcher: Start polling
+2025-11-03 13:32:46,735 | INFO | aiogram.dispatcher: Polling stopped
+2025-11-03 13:32:47,008 | INFO | ideahub: ✅ Shutdown completed
+2025-11-03 14:10:08,252 | ERROR | ideahub: ❌ BOT_TOKEN is missing. Set BOT_TOKEN in .env or environment variables.
+2025-11-03 14:22:40,166 | INFO | ideahub: 🚀 Bot starting polling...
+2025-11-03 14:22:40,166 | INFO | aiogram.dispatcher: Start polling
+2025-11-03 14:22:40,454 | INFO | aiogram.dispatcher: Run polling for bot @RusyasTestBot id=7388826423 - 'Test Bot'
+2025-11-03 14:23:23,757 | INFO | aiogram.event: Update id=597483975 is handled. Duration 301 ms by bot id=7388826423
+2025-11-03 14:23:36,976 | INFO | aiogram.event: Update id=597483976 is handled. Duration 140 ms by bot id=7388826423
+2025-11-03 14:23:39,565 | INFO | aiogram.event: Update id=597483977 is handled. Duration 306 ms by bot id=7388826423
+2025-11-03 14:23:46,169 | INFO | aiogram.event: Update id=597483978 is handled. Duration 127 ms by bot id=7388826423
+2025-11-03 14:23:47,811 | INFO | aiogram.event: Update id=597483979 is handled. Duration 113 ms by bot id=7388826423
+2025-11-03 14:23:52,337 | INFO | aiogram.event: Update id=597483980 is handled. Duration 356 ms by bot id=7388826423
+2025-11-03 14:23:58,194 | INFO | aiogram.event: Update id=597483981 is handled. Duration 256 ms by bot id=7388826423
+2025-11-03 14:24:02,039 | INFO | aiogram.event: Update id=597483982 is handled. Duration 171 ms by bot id=7388826423
+2025-11-03 14:24:04,793 | INFO | aiogram.event: Update id=597483983 is handled. Duration 175 ms by bot id=7388826423
+2025-11-03 14:24:08,192 | INFO | aiogram.event: Update id=597483984 is handled. Duration 335 ms by bot id=7388826423
+2025-11-03 14:24:10,917 | INFO | aiogram.event: Update id=597483985 is handled. Duration 241 ms by bot id=7388826423
+2025-11-03 14:24:13,653 | INFO | aiogram.event: Update id=597483986 is handled. Duration 225 ms by bot id=7388826423
+2025-11-03 14:24:17,707 | INFO | aiogram.event: Update id=597483987 is handled. Duration 236 ms by bot id=7388826423

@@ -1,4 +1,5 @@
 import logging
+import os
 from typing import Optional, Tuple
 from aiogram import Router, F, types
 from aiogram.filters import Command
@@ -9,6 +10,7 @@ from ideahub_bot.database.db import Database
 from ideahub_bot.keyboards import get_user_menu
 from ideahub_bot.utils.channel import build_channel_post_link
 from ideahub_bot.bans import BANNED
+from ideahub_bot.config import CHANNEL_ID
 
 logger = logging.getLogger(__name__)
 router = Router(name=__name__)
@@ -19,6 +21,54 @@ class IdeaForm(StatesGroup):
     waiting_for_text = State()
     waiting_for_media = State()
 
+
+@router.message(Command("start"))
+async def start_welcome_channel(message: types.Message) -> None:
+    channel_id = CHANNEL_ID or ""
+    channel_link = None
+
+    if isinstance(channel_id, str) and channel_id.startswith("@"):
+        channel_link = f"https://t.me/{channel_id.lstrip('@')}"
+    else:
+        env_link = os.getenv("CHANNEL_URL")
+        if env_link:
+            channel_link = env_link
+
+    if channel_link:
+        kb = types.InlineKeyboardMarkup(
+            inline_keyboard=[[types.InlineKeyboardButton(text="Перейти в канал", url=channel_link)]]
+        )
+        await message.answer(
+            "Добро пожаловать! Подпишитесь на наш канал:",
+            reply_markup=kb,
+        )
+
+
+@router.callback_query(F.data.startswith("take_order_"))
+async def take_order(callback: types.CallbackQuery, db: Database) -> None:
+    try:
+        entry_id = int((callback.data or "").split("_", 2)[2])
+    except Exception:
+        return await callback.answer("Некорректный идентификатор.")
+
+    entry = await db.get_entry(entry_id)
+    if not entry or not entry.get("is_order"):
+        return await callback.answer("Это не заказ.")
+    if int(entry.get("is_closed") or 0) == 1:
+        return await callback.answer("Заказ уже закрыт.")
+
+    uid = callback.from_user.id
+    author_id = int(entry.get("author_id") or 0)
+    if uid == author_id:
+        return await callback.answer("Нельзя взять собственный заказ.")
+
+    # Проверим, не участвует ли уже пользователь
+    already = await db.is_order_participant(entry_id, uid)
+    if already:
+        return await callback.answer("Вы уже участвуете в этом заказе.")
+
+    await db.take_order(entry_id, uid)
+    await callback.answer("Готово! Вы взялись за заказ.")
 
 @router.message(F.text == "💡 Новая идея / Заказ")
 @router.message(Command("new"))

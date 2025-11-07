@@ -7,7 +7,7 @@ from aiogram.types import ErrorEvent
 from aiogram.client.default import DefaultBotProperties
 
 from ideahub_bot import handlers
-from ideahub_bot.config import BOT_TOKEN, CHANNEL_ID, DB_PATH
+from ideahub_bot.config import require_bot_token, CHANNEL_ID, DB_PATH
 from ideahub_bot.database.db import Database
 from ideahub_bot.middlewares.db import DbMiddleware
 from ideahub_bot.utils.channel import build_channel_post_link
@@ -28,11 +28,13 @@ async def main() -> None:
     setup_logging()
     logger = logging.getLogger("ideahub")
 
-    if not BOT_TOKEN:
-        logger.error("BOT_TOKEN is not set. Provide it via .env file.")
+    try:
+        token = require_bot_token()
+    except ValueError as e:
+        logger.error(str(e))
         raise SystemExit(2)
 
-    bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode="Markdown"))
+    bot = Bot(token=token, default=DefaultBotProperties(parse_mode="Markdown"))
     dp = Dispatcher()
 
     # Database
